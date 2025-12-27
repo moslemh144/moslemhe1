@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>moslemh144</title>
+    <style>
+        /* CSS for the page layout and the moving box */
+        p{
+          font-size:60px;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Prevent scrollbars from appearing when the box moves */
+        }
+
+        #chase-me-box {
+            position: absolute; /* Allows movement based on coordinates */
+            width: 150px;
+            height: 150px;
+            background-color: #ff6347; /* Tomato red */
+            border: 3px solid #cc0000;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            /* Smooth transition for movement */
+            transition: transform 0.3s ease-out, background-color 0.2s;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            /* Initial position in the center */
+            top: calc(50% - 75px);
+            left: calc(50% - 75px);
+        }
+
+        /* The 'hover' effect will be applied using JavaScript's classList.add/remove */
+        .scared {
+            background-color: #4682b4 !important; /* Steel blue when 'scared' */
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+  <h1>moslemh<h1/><br><br><br><br><br><br>
+    <p> do u like me?</p>
+    <div id="chase-me-box">
+        i dont like u !
+    </div>
+
+    <script>
+        // JavaScript for the movement logic
+        const box = document.getElementById('chase-me-box');
+
+        // This function calculates a new random position for the box
+        function moveBox() {
+            // Get the current dimensions of the viewport
+            const maxWidth = window.innerWidth - box.offsetWidth;
+            const maxHeight = window.innerHeight - box.offsetHeight;
+
+            // Generate a random position within the viewport bounds
+            const newX = Math.random() * maxWidth;
+            const newY = Math.random() * maxHeight;
+
+            // Apply the new position
+            box.style.left = `${newX}px`;
+            box.style.top = `${newY}px`;
+        }
+
+        // Add the event listener to the box
+        // When the mouse *enters* the box area (mouseover), the function runs
+        box.addEventListener('mouseover', function() {
+            // 1. Change the appearance (optional, but fun)
+            box.classList.add('scared');
+
+            // 2. Move the box to a new, random location
+            moveBox();
+
+            // Optional: Remove the 'scared' class after a short delay for visual effect
+            setTimeout(() => {
+                box.classList.remove('scared');
+            }, 500);
+        });
+
+    </script>
+
+</body>
+</html>
